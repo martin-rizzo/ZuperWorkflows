@@ -100,6 +100,7 @@ def remove_trailing_empty_lines(text_lines: list[str]):
     while text_lines and not text_lines[-1].strip():
         text_lines.pop()
 
+
 #--------------------------------- HELPERS ---------------------------------#
 
 def unquote(value: str) -> str:
@@ -121,9 +122,40 @@ def parse_key_value(text: list[str] | str) -> dict[str, str]:
                 result[key] = unquote(value)
     return result
 
+
 def get_node_name(node: dict) -> str:
     name = node.get("title") or node.get("type") if isinstance(node,dict) else None
     return name.strip() if isinstance(name,str) else "???"
+
+
+def cast_value(value: Any, *, target_type: type, preserve_float: bool) -> Any:
+
+    # the 'bool' target is special because users can specify it in various ways
+    if target_type is bool:
+        if isinstance(value, (int, float)):
+            return value != 0
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized in {"true", "1", "yes", "y", "on"}:
+                return True
+            if normalized in {"false", "0", "no", "n", "off", ""}:
+                return False
+            raise ValueError(f"Cannot convert {value!r} to bool")
+        return bool(value)
+
+    # the 'int' target is special when the 'preserve_float' flag is enabled.
+    # if the user supplies a decimal (float) value, it takes precedence and
+    # is preserved as a float rather than being truncated to an integer.
+    if target_type is int and preserve_float:
+        float_value = float(value)
+        return int(value) if float_value.is_integer() else float_value
+
+    # the remaining targets use basic type casting.
+    if target_type is int  : return int(value)
+    if target_type is float: return float(value)
+    if target_type is str  : return str(value)
+    raise TypeError(f"Unsupported target type: {target_type!r}")
+
 
 #----------------------------- RELATIVE PATHS ------------------------------#
 
@@ -495,11 +527,7 @@ def set_comfyui_node_param(node: dict, param: str, value: Any) -> bool:
 
         label = labels_by_name.get(wname, wname)
         if label.lower() == param.lower():
-            # if there was a match,
-            # convert `value` to the appropriate type and update it
-            if   isinstance(old_value,int)  : new_value = int(value)
-            elif isinstance(old_value,float): new_value = float(value)
-            elif isinstance(old_value,str)  : new_value = str(value)
+            new_value =cast_value(value, target_type=type(old_value), preserve_float=True)
             widgets_values_named[wname] = new_value
             widgets_values[windex]      = new_value
             return True

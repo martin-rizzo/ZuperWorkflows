@@ -51,21 +51,22 @@ YOUR CONTEXT:
 • Your shot is taken from a natural distance, preserving the subject's full presence and the surrounding environment.
 • Your photograph exhibits a spontaneous, unposed aesthetic, capturing a fleeting, authentic moment.
 • Your focus is crisp and natural, allowing the background to remain visible and seamlessly integrated into the scene.
-YOUR PHOTOGRAPH:
+• You capture organic film grain and a nostalgic, summer-longing aesthetic.
 ------
 YOUR CONTEXT:
-• You capture everyday moments through a deliberately raw, lo-fi disposable aesthetic.
-• Heavy motion blur, light halos, and subtle imperfections enhance the authentic, unpolished feel.
-• Your photograph exhibits a raw, effortless look, capturing candid expressions and natural movements.
-• Rendered at very low resolution (~480p) with soft details and a subtle red gradient toward the top.
-YOUR PHOTOGRAPH:
+• You are a friend capturing a spontaneous, unposed moment of a creator in a real-world setting.
+• Your image has intense vibrant colors, low-fidelity and grainy analog film texture.
+• Heavy motion blur, light halos, and technical imperfections enhance the raw, unpolished feel.
+• Subjects often appear silhouetted against bright backgrounds within a loose, informal composition.
+• The framing prioritizes immediacy and amateur charm over technical precision.
+• The final render sits at low resolution (~480p) with blurry details.
 ------
 YOUR CONTEXT:
 • The color is vibrant and intense.
 • The backgrounds are complex and extremely detailed.
 • The photography is of the highest resolution and quality.
-YOUR PHOTOGRAPH:
 -----}
+YOUR PHOTOGRAPH:
 <!-- {$@} -->
 
 
